@@ -1,3 +1,12 @@
+<p align="center"><img src="docs/banner.svg" alt="Valve Tracker" width="100%"></p>
+
+<p align="center">
+  <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-512BD4?logo=dotnet&logoColor=white">
+  <img alt="ASP.NET Core MVC" src="https://img.shields.io/badge/ASP.NET%20Core-MVC-C2410C">
+  <img alt="EF Core" src="https://img.shields.io/badge/EF%20Core-11-14181F">
+  <img alt="SQL Server" src="https://img.shields.io/badge/SQL%20Server-CC2927?logo=microsoftsqlserver&logoColor=white">
+</p>
+
 # Valve Tracker
 
 A web app for tracking motorcycle valve-clearance checks. Record your motor models and motorcycles, log each inspection, enter the measured clearance for every valve, and keep track of your shim stock.
