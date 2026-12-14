@@ -37,8 +37,8 @@ Built with ASP.NET Core MVC, Entity Framework Core and SQL Server.
 1. Clone the repository and open the folder.
 
    ```bash
-   git clone <your-repository-url>
-   cd dotnet
+   git clone https://github.com/MFaris87/Valve_Tracker.git
+   cd Valve_Tracker
    ```
 
 2. Set the connection string in `WebApplication1/appsettings.json` to your own SQL Server:
