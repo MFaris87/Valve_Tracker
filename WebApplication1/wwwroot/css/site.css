@@ -205,3 +205,21 @@ select.vt-input { padding-right: 8px; }
 .vt-flow-card { display: flex; gap: 16px; padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; box-shadow: 0 1px 2px rgba(20,24,31,.04); }
 .vt-flow-card .vt-step-body p { margin-bottom: 8px; }
 .vt-flow-arrow { display: flex; justify-content: center; padding: 6px 0; color: var(--accent); }
+
+/* Subtle motion (disabled for people who prefer reduced motion) */
+@keyframes vt-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes vt-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes vt-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+.vt-card, .vt-flow-card { animation: vt-rise .45s ease-out both; }
+.vt-flow-card { transition: transform .2s, box-shadow .2s; }
+.vt-flow-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(20,24,31,.10); }
+.vt-flow > :nth-child(1) { animation-delay: .05s; } .vt-flow > :nth-child(3) { animation-delay: .15s; }
+.vt-flow > :nth-child(5) { animation-delay: .25s; } .vt-flow > :nth-child(7) { animation-delay: .35s; }
+.vt-flow > :nth-child(9) { animation-delay: .45s; }
+.vt-flow-arrow svg { animation: vt-bounce 1.6s ease-in-out infinite; }
+.vt-bubble { animation: vt-pop .4s ease-out both; transition: transform .2s; }
+.vt-bubble:hover { transform: scale(1.06); }
+.vt-table tbody tr { transition: background .15s; }
+.vt-btn { transition: transform .15s, box-shadow .15s, background .15s; }
+.vt-btn:hover { transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
