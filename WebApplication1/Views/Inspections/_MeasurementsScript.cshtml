@@ -1,0 +1,59 @@
+<script>
+    (function () {
+        const select = document.getElementById('MotorcycleId');
+        const box = document.getElementById('measurement-rows');
+        const url = '@Url.Action("MeasurementRows", "Inspections")';
+
+        function statusOf(row) {
+            const v = parseFloat(row.querySelector('.m-measured').value);
+            if (isNaN(v)) return null;
+            const min = parseFloat(row.dataset.min), max = parseFloat(row.dataset.max);
+            if (v < min) return ['Tight', 'vt-pill-tight'];
+            if (v > max) return ['Loose', 'vt-pill-loose'];
+            return ['OK', 'vt-pill-ok'];
+        }
+
+        function refreshRow(row) {
+            const badge = row.querySelector('.m-status');
+            const s = statusOf(row);
+            badge.className = 'vt-pill m-status' + (s ? ' ' + s[1] : '');
+            badge.textContent = s ? s[0] : 'Not set';
+        }
+
+        // Clearance after = measured + shim before - shim after
+        function refreshAfter(row) {
+            const out = row.querySelector('.m-after');
+            const hidden = row.querySelector('.m-after-value');
+            const measured = parseFloat(row.querySelector('.m-measured').value);
+            if (isNaN(measured)) { out.textContent = '—'; out.classList.remove('vt-status-loose'); return; }
+            const before = parseFloat(row.querySelector('.m-shim-before').value) || 0;
+            const after = parseFloat(row.querySelector('.m-shim-after').value) || 0;
+            const result = Math.round((measured + before - after) * 100) / 100;
+            out.textContent = result.toFixed(2);
+            hidden.value = result.toFixed(2);
+            out.classList.toggle('vt-status-loose', result < 0 || result > 1);
+        }
+
+        function refreshAll() {
+            box.querySelectorAll('tbody tr').forEach(function (row) { refreshRow(row); refreshAfter(row); });
+        }
+
+        async function load() {
+            if (!select.value) { box.innerHTML = ''; return; }
+            const res = await fetch(url + '?motorcycleId=' + encodeURIComponent(select.value));
+            box.innerHTML = await res.text();
+            refreshAll();
+        }
+
+        box.addEventListener('input', function (e) {
+            const row = e.target.closest('tr');
+            if (!row) return;
+            if (e.target.classList.contains('m-measured')) refreshRow(row);
+            if (e.target.matches('.m-measured, .m-shim-before, .m-shim-after')) refreshAfter(row);
+        });
+
+        select.addEventListener('change', load);
+
+        if (box.dataset.hasRows === 'true') { refreshAll(); } else { load(); }
+    })();
+</script>

@@ -1,0 +1,73 @@
+@model IEnumerable<WebApplication1.Models.Inspection>
+
+@{
+    ViewData["Title"] = "Inspections";
+}
+
+<div class="vt-head-row">
+    <div>
+        <h1 class="vt-title mt-0">Inspections</h1>
+        <p class="vt-subtitle">History of valve clearance checks for each motorcycle.</p>
+    </div>
+    <a asp-action="Create" class="vt-btn vt-btn-primary">+ Add Inspection</a>
+</div>
+
+<section class="vt-card mt-4">
+    @if (!Model.Any())
+    {
+        <p class="vt-subtitle mb-0">No inspections yet. Click “Add Inspection” to record the first one.</p>
+    }
+    else
+    {
+        <div class="vt-table-wrap">
+            <table class="vt-table">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.InspectionDate)</th>
+                        <th>@Html.DisplayNameFor(model => model.Motorcycle)</th>
+                        <th>@Html.DisplayNameFor(model => model.OdometerKm)</th>
+                        <th>@Html.DisplayNameFor(model => model.PerformedBy)</th>
+                        <th>@Html.DisplayNameFor(model => model.WorkshopName)</th>
+                        <th>@Html.DisplayNameFor(model => model.Cost)</th>
+                        <th>@Html.DisplayNameFor(model => model.Adjusted)</th>
+                        <th><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="vt-row-name">@item.InspectionDate.ToString("yyyy-MM-dd")</a>
+                            </td>
+                            <td>@item.Motorcycle?.PlateNo</td>
+                            <td>@item.OdometerKm.ToString("N0") km</td>
+                            <td>@(item.PerformedBy ?? "—")</td>
+                            <td>@(string.IsNullOrWhiteSpace(item.WorkshopName) ? "—" : item.WorkshopName)</td>
+                            <td>@(item.Cost.HasValue ? item.Cost.Value.ToString("N2") : "—")</td>
+                            <td>
+                                @if (item.Adjusted == true)
+                                {
+                                    <span class="vt-badge vt-badge-yes">Adjusted</span>
+                                }
+                                else if (item.Adjusted == false)
+                                {
+                                    <span class="vt-badge vt-badge-no">In spec</span>
+                                }
+                                else
+                                {
+                                    <span class="vt-badge">Not set</span>
+                                }
+                            </td>
+                            <td class="vt-row-actions">
+                                <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="vt-danger">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

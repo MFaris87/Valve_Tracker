@@ -1,0 +1,54 @@
+@model IEnumerable<WebApplication1.Models.Motorcycle>
+
+@{
+    ViewData["Title"] = "Motorcycles";
+}
+
+<div class="vt-head-row">
+    <div>
+        <h1 class="vt-title mt-0">Motorcycles</h1>
+        <p class="vt-subtitle">Each motorcycle is linked to a bike model that holds its valve specification.</p>
+    </div>
+    <a asp-action="Create" class="vt-btn vt-btn-primary">+ Add Motorcycle</a>
+</div>
+
+<section class="vt-card mt-4">
+    @if (!Model.Any())
+    {
+        <p class="vt-subtitle mb-0">No motorcycles yet. Click “Add Motorcycle” to register the first one.</p>
+    }
+    else
+    {
+        <div class="vt-table-wrap">
+            <table class="vt-table">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.PlateNo)</th>
+                        <th>@Html.DisplayNameFor(model => model.BikeModel)</th>
+                        <th>@Html.DisplayNameFor(model => model.Year)</th>
+                        <th>@Html.DisplayNameFor(model => model.NickName)</th>
+                        <th>@Html.DisplayNameFor(model => model.CurrentOdometerKm)</th>
+                        <th><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><a asp-action="Details" asp-route-id="@item.Id" class="vt-row-name">@item.PlateNo</a></td>
+                            <td>@item.BikeModel?.Make @item.BikeModel?.Name</td>
+                            <td>@item.Year</td>
+                            <td>@(string.IsNullOrWhiteSpace(item.NickName) ? "—" : item.NickName)</td>
+                            <td>@item.CurrentOdometerKm.ToString("N0") km</td>
+                            <td class="vt-row-actions">
+                                <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="vt-danger">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

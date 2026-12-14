@@ -1,0 +1,55 @@
+@model IEnumerable<WebApplication1.Models.ValveMeasurement>
+
+@{
+    var rows = Model
+        .OrderBy(m => m.CylinderNo).ThenBy(m => m.ValveType == "Intake" ? 0 : 1).ThenBy(m => m.Position)
+        .ToList();
+    var inSpec = rows.FirstOrDefault(m => m.ValveType == "Intake");
+    var exSpec = rows.FirstOrDefault(m => m.ValveType == "Exhaust");
+}
+
+<div class="vt-spec-line">
+    @if (inSpec != null) { <span><strong>IN</strong> spec @inSpec.SpecMinMm.ToString("0.00") – @inSpec.SpecMaxMm.ToString("0.00") mm</span> }
+    @if (exSpec != null) { <span><strong>EX</strong> spec @exSpec.SpecMinMm.ToString("0.00") – @exSpec.SpecMaxMm.ToString("0.00") mm</span> }
+    <span class="vt-muted">IN = Intake · EX = Exhaust · L = Left · R = Right</span>
+</div>
+
+<div class="vt-table-wrap">
+    <table class="vt-table vt-table-soft vt-measure">
+        <thead>
+            <tr>
+                <th>Cyl</th>
+                <th>Valve</th>
+                <th>Pos</th>
+                <th>Measured (mm)</th>
+                <th>Status</th>
+                <th>Shim before</th>
+                <th>Shim after</th>
+                <th>Clearance after</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in rows)
+            {
+                <tr>
+                    <td class="vt-strong">@m.CylinderNo</td>
+                    <td class="vt-muted" title="@m.ValveType">@(m.ValveType == "Intake" ? "IN" : "EX")</td>
+                    <td class="vt-muted" title="@(m.Position == 1 ? "Left" : "Right")">@(m.Position == 1 ? "L" : "R")</td>
+                    <td class="vt-strong">@m.MeasuredMm.ToString("0.00")</td>
+                    <td>
+                        @switch (m.Status)
+                        {
+                            case "InSpec": <span class="vt-pill vt-pill-ok">OK</span> break;
+                            case "Tight": <span class="vt-pill vt-pill-tight">Tight</span> break;
+                            case "Loose": <span class="vt-pill vt-pill-loose">Loose</span> break;
+                            default: <span class="vt-pill">Not set</span> break;
+                        }
+                    </td>
+                    <td>@m.ShimBefore.ToString("0.00")</td>
+                    <td>@m.ShimAfter.ToString("0.00")</td>
+                    <td>@m.ClearanceAfterMm.ToString("0.00")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

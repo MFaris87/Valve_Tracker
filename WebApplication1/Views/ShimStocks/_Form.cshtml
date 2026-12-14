@@ -1,0 +1,28 @@
+@model WebApplication1.Models.ShimStock
+
+<div asp-validation-summary="ModelOnly" class="vt-field-error"></div>
+
+<section class="vt-card">
+    <div>
+        <h2 class="vt-card-title">Shim Stock</h2>
+        <p class="vt-card-subtitle">Shim thickness in millimetres and how many you have.</p>
+    </div>
+
+    <div class="vt-field-row">
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="OwnerId"></label>
+            <input asp-for="OwnerId" class="vt-input" />
+            <span asp-validation-for="OwnerId" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="ShimSizeMm"></label>
+            <input asp-for="ShimSizeMm" class="vt-input" placeholder="2.50" />
+            <span asp-validation-for="ShimSizeMm" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="Quantity"></label>
+            <input asp-for="Quantity" class="vt-input" placeholder="0" />
+            <span asp-validation-for="Quantity" class="vt-field-error"></span>
+        </div>
+    </div>
+</section>

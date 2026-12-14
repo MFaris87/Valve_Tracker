@@ -1,0 +1,25 @@
+@model WebApplication1.Models.ShimStock
+
+@{
+    ViewData["Title"] = "Shim Details";
+}
+
+<div>
+    <a asp-action="Index" class="vt-back">← Back to List</a>
+    <h1 class="vt-title">Shim @Model.ShimSizeMm.ToString("0.00") mm</h1>
+    <p class="vt-subtitle">@Model.Quantity in stock</p>
+</div>
+
+<section class="vt-card mt-4">
+    <h2 class="vt-card-title">Shim Stock</h2>
+    <dl class="vt-grid">
+        <div class="vt-item"><dt>@Html.DisplayNameFor(model => model.ShimSizeMm)</dt><dd>@Model.ShimSizeMm.ToString("0.00")</dd></div>
+        <div class="vt-item"><dt>@Html.DisplayNameFor(model => model.Quantity)</dt><dd>@Model.Quantity</dd></div>
+        <div class="vt-item"><dt>@Html.DisplayNameFor(model => model.OwnerId)</dt><dd>@Model.OwnerId</dd></div>
+    </dl>
+</section>
+
+<div class="vt-actions mt-4">
+    <a asp-action="Index" class="vt-btn vt-btn-secondary">Back to List</a>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="vt-btn vt-btn-primary">Edit</a>
+</div>

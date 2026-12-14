@@ -1,0 +1,79 @@
+@using System.Globalization
+@model List<WebApplication1.Models.ValveMeasurement>
+
+@functions {
+    static string N(decimal v, bool blankIfZero = false) =>
+        blankIfZero && v == 0 ? "" : v.ToString("0.00", CultureInfo.InvariantCulture);
+}
+
+@{
+    var errors = ViewData.ModelState
+        .Where(e => e.Key.StartsWith("Measurements") && e.Value!.Errors.Count > 0)
+        .SelectMany(e => e.Value!.Errors.Select(x => x.ErrorMessage))
+        .Distinct()
+        .ToList();
+}
+
+@if (errors.Any())
+{
+    <ul class="vt-field-error mb-2">
+        @foreach (var e in errors) { <li>@e</li> }
+    </ul>
+}
+
+@if (!Model.Any())
+{
+    <p class="vt-subtitle mb-0">Choose a motorcycle to load its valve rows.</p>
+}
+else
+{
+    var inSpec = Model.FirstOrDefault(m => m.ValveType == "Intake");
+    var exSpec = Model.FirstOrDefault(m => m.ValveType == "Exhaust");
+    <div class="vt-spec-line">
+        @if (inSpec != null) { <span><strong>IN</strong> spec @N(inSpec.SpecMinMm) – @N(inSpec.SpecMaxMm) mm</span> }
+        @if (exSpec != null) { <span><strong>EX</strong> spec @N(exSpec.SpecMinMm) – @N(exSpec.SpecMaxMm) mm</span> }
+        <span class="vt-muted">IN = Intake · EX = Exhaust · L = Left · R = Right</span>
+    </div>
+    <div class="vt-table-wrap">
+        <table class="vt-table vt-table-soft vt-measure">
+            <thead>
+                <tr>
+                    <th>Cyl</th>
+                    <th>Valve</th>
+                    <th>Pos</th>
+                    <th>Measured (mm)</th>
+                    <th>Status</th>
+                    <th>Shim before</th>
+                    <th>Shim after</th>
+                    <th>Clearance after</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (var i = 0; i < Model.Count; i++)
+                {
+                    var m = Model[i];
+                    <tr data-min="@N(m.SpecMinMm)" data-max="@N(m.SpecMaxMm)">
+                        <td>
+                            <span class="vt-strong">@m.CylinderNo</span>
+                            <input type="hidden" name="Measurements[@i].CylinderNo" value="@m.CylinderNo" />
+                            <input type="hidden" name="Measurements[@i].ValveType" value="@m.ValveType" />
+                            <input type="hidden" name="Measurements[@i].Position" value="@m.Position" />
+                            <input type="hidden" name="Measurements[@i].SpecMinMm" value="@N(m.SpecMinMm)" />
+                            <input type="hidden" name="Measurements[@i].SpecMaxMm" value="@N(m.SpecMaxMm)" />
+                        </td>
+                        <td class="vt-muted" title="@m.ValveType">@(m.ValveType == "Intake" ? "IN" : "EX")</td>
+                        <td class="vt-muted" title="@(m.Position == 1 ? "Left" : "Right")">@(m.Position == 1 ? "L" : "R")</td>
+                        <td><input type="number" name="Measurements[@i].MeasuredMm" value="@N(m.MeasuredMm, true)" class="vt-input vt-cell m-measured" step="0.01" min="0" max="1" required aria-label="Measured clearance" /></td>
+                        <td><span class="vt-pill m-status">Not set</span></td>
+                        <td><input type="number" name="Measurements[@i].ShimBefore" value="@N(m.ShimBefore)" class="vt-input vt-cell m-shim-before" step="0.01" min="0" max="10" required aria-label="Shim before" /></td>
+                        <td><input type="number" name="Measurements[@i].ShimAfter" value="@N(m.ShimAfter)" class="vt-input vt-cell m-shim-after" step="0.01" min="0" max="10" required aria-label="Shim after" /></td>
+                        <td>
+                            <span class="vt-strong m-after">—</span>
+                            <input type="hidden" name="Measurements[@i].ClearanceAfterMm" value="@N(m.ClearanceAfterMm)" class="m-after-value" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

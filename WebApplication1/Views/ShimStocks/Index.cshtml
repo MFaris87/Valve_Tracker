@@ -1,0 +1,56 @@
+@model IEnumerable<WebApplication1.Models.ShimStock>
+
+@{
+    ViewData["Title"] = "Shim Stock";
+}
+
+<div class="vt-head-row">
+    <div>
+        <h1 class="vt-title mt-0">Shim Stock</h1>
+        <p class="vt-subtitle">Shims you have on hand for valve adjustment.</p>
+    </div>
+    <a asp-action="Create" class="vt-btn vt-btn-primary">+ Add Shim</a>
+</div>
+
+<section class="vt-card mt-4">
+    @if (!Model.Any())
+    {
+        <p class="vt-subtitle mb-0">No shims yet. Click “Add Shim” to record the first size.</p>
+    }
+    else
+    {
+        <div class="vt-table-wrap">
+            <table class="vt-table">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.ShimSizeMm)</th>
+                        <th>@Html.DisplayNameFor(model => model.Quantity)</th>
+                        <th>@Html.DisplayNameFor(model => model.OwnerId)</th>
+                        <th><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OrderBy(m => m.ShimSizeMm))
+                    {
+                        <tr>
+                            <td><a asp-action="Details" asp-route-id="@item.Id" class="vt-row-name">@item.ShimSizeMm.ToString("0.00") mm</a></td>
+                            <td>
+                                @item.Quantity
+                                @if (item.Quantity == 0)
+                                {
+                                    <span class="vt-badge vt-badge-loose ms-2">Out of stock</span>
+                                }
+                            </td>
+                            <td>@item.OwnerId</td>
+                            <td class="vt-row-actions">
+                                <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="vt-danger">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

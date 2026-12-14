@@ -1,0 +1,49 @@
+@model WebApplication1.Models.Motorcycle
+
+<div asp-validation-summary="ModelOnly" class="vt-field-error"></div>
+
+<section class="vt-card">
+    <h2 class="vt-card-title">Motorcycle Info</h2>
+
+    <div class="vt-field-row">
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="PlateNo"></label>
+            <input asp-for="PlateNo" class="vt-input" placeholder="e.g. WXY 2525" />
+            <span asp-validation-for="PlateNo" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-wide">
+            <label asp-for="BikeModelId"></label>
+            <select asp-for="BikeModelId" class="vt-input" asp-items="ViewBag.BikeModelId"></select>
+            <span asp-validation-for="BikeModelId" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="Year"></label>
+            <input asp-for="Year" class="vt-input" placeholder="2022" />
+            <span asp-validation-for="Year" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="NickName"></label>
+            <input asp-for="NickName" class="vt-input" placeholder="Optional" />
+            <span asp-validation-for="NickName" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="CurrentOdometerKm"></label>
+            <input asp-for="CurrentOdometerKm" class="vt-input" placeholder="20000" />
+            <span asp-validation-for="CurrentOdometerKm" class="vt-field-error"></span>
+        </div>
+    </div>
+</section>
+
+<section class="vt-card">
+    <div>
+        <h2 class="vt-card-title">Owner</h2>
+        <p class="vt-card-subtitle">Optional. Leave empty if there is no owner account yet.</p>
+    </div>
+    <div class="vt-field-row">
+        <div class="vt-field vt-field-wide">
+            <label asp-for="OwnerId"></label>
+            <input asp-for="OwnerId" class="vt-input" />
+            <span asp-validation-for="OwnerId" class="vt-field-error"></span>
+        </div>
+    </div>
+</section>

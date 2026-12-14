@@ -1,0 +1,11 @@
+@model List<WebApplication1.Models.ValveMeasurement>
+
+<section class="vt-card">
+    <div>
+        <h2 class="vt-card-title">Valve Measurements</h2>
+        <p class="vt-card-subtitle">One row per valve, based on the motorcycle's bike model (cylinders × valves). Enter the measured clearance. The status is worked out from the spec range.</p>
+    </div>
+    <div id="measurement-rows" data-has-rows="@(Model.Any() ? "true" : "false")">
+        <partial name="_MeasurementRows" model="Model" />
+    </div>
+</section>

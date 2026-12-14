@@ -1,0 +1,40 @@
+@model IEnumerable<WebApplication1.Models.ValveMeasurement>
+
+@functions {
+    static (string css, string label) StatusOf(string? status) => status switch
+    {
+        "InSpec" => ("ok", "OK"),
+        "Tight" => ("tight", "Tight"),
+        "Loose" => ("loose", "Loose"),
+        _ => ("none", "—")
+    };
+}
+
+<div class="vt-map">
+    @foreach (var cyl in Model.GroupBy(m => m.CylinderNo).OrderBy(g => g.Key))
+    {
+        <div class="vt-map-cyl">
+            <h3 class="vt-map-title">Cylinder @cyl.Key</h3>
+
+            @foreach (var type in new[] { "Intake", "Exhaust" })
+            {
+                var valves = cyl.Where(m => m.ValveType == type).OrderBy(m => m.Position).ToList();
+                if (!valves.Any()) { continue; }
+
+                <div class="vt-map-row">
+                    <div class="vt-map-type">@type</div>
+                    <div class="vt-map-valves">
+                        @foreach (var v in valves)
+                        {
+                            var st = StatusOf(v.Status);
+                            <div class="vt-bubble vt-bubble-@st.css" title="@type @(v.Position == 1 ? "left" : "right"): @v.MeasuredMm.ToString("0.00") mm, @st.label">
+                                <span class="vt-bubble-value">@v.MeasuredMm.ToString("0.00")</span>
+                                <span class="vt-bubble-status">@st.label</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

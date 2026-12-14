@@ -1,0 +1,29 @@
+@model WebApplication1.Models.Motorcycle
+
+@{
+    ViewData["Title"] = "Delete Motorcycle";
+}
+
+<div>
+    <a asp-action="Index" class="vt-back">← Back to List</a>
+    <h1 class="vt-title">Delete Motorcycle</h1>
+    <p class="vt-subtitle">Are you sure you want to delete this motorcycle? This cannot be undone.</p>
+</div>
+
+<section class="vt-card vt-card-danger mt-4">
+    <h2 class="vt-card-title">@Model.PlateNo</h2>
+    <dl class="vt-grid">
+        <div class="vt-item"><dt>@Html.DisplayNameFor(model => model.BikeModel)</dt><dd>@Model.BikeModel?.Make @Model.BikeModel?.Name</dd></div>
+        <div class="vt-item"><dt>@Html.DisplayNameFor(model => model.Year)</dt><dd>@Model.Year</dd></div>
+        <div class="vt-item"><dt>@Html.DisplayNameFor(model => model.NickName)</dt><dd>@(string.IsNullOrWhiteSpace(Model.NickName) ? "—" : Model.NickName)</dd></div>
+        <div class="vt-item"><dt>@Html.DisplayNameFor(model => model.CurrentOdometerKm)</dt><dd>@Model.CurrentOdometerKm.ToString("N0") km</dd></div>
+    </dl>
+</section>
+
+<form asp-action="Delete" class="mt-4">
+    <input type="hidden" asp-for="Id" />
+    <div class="vt-actions">
+        <a asp-action="Index" class="vt-btn vt-btn-secondary">Cancel</a>
+        <button type="submit" class="vt-btn vt-btn-danger">Delete Motorcycle</button>
+    </div>
+</form>

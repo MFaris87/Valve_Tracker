@@ -1,0 +1,25 @@
+@model WebApplication1.Models.ShimStock
+
+@{
+    ViewData["Title"] = "Edit Shim";
+}
+
+<div>
+    <a asp-action="Index" class="vt-back">← Back to List</a>
+    <h1 class="vt-title">Edit Shim</h1>
+    <p class="vt-subtitle">@Model.ShimSizeMm.ToString("0.00") mm</p>
+</div>
+
+<form asp-action="Edit" class="vt-form mt-4">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Form" model="Model" />
+
+    <div class="vt-actions">
+        <a asp-action="Index" class="vt-btn vt-btn-secondary">Cancel</a>
+        <button type="submit" class="vt-btn vt-btn-primary">Save Changes</button>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

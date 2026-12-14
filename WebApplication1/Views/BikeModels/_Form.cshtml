@@ -1,0 +1,86 @@
+@model WebApplication1.Models.BikeModel
+
+<div asp-validation-summary="ModelOnly" class="vt-field-error"></div>
+<section class="vt-card">
+    <h2 class="vt-card-title">Bike Model Info</h2>
+
+    <div class="vt-field-row">
+        <div class="vt-field vt-field-wide">
+            <label asp-for="Make"></label>
+            <input asp-for="Make" class="vt-input" placeholder="e.g. Yamaha" />
+            <span asp-validation-for="Make" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-wide">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="vt-input" placeholder="e.g. R25" />
+            <span asp-validation-for="Name" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="CylinderCount"></label>
+            <input asp-for="CylinderCount" class="vt-input" placeholder="2" />
+            <span asp-validation-for="CylinderCount" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="IntakeValvesPerCylinder"></label>
+            <input asp-for="IntakeValvesPerCylinder" class="vt-input" placeholder="2" />
+            <span asp-validation-for="IntakeValvesPerCylinder" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="ExhaustValvesPerCylinder"></label>
+            <input asp-for="ExhaustValvesPerCylinder" class="vt-input" placeholder="2" />
+            <span asp-validation-for="ExhaustValvesPerCylinder" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="AdjustType"></label>
+            <input asp-for="AdjustType" class="vt-input" />
+            <span asp-validation-for="AdjustType" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="IntervalKm"></label>
+            <input asp-for="IntervalKm" class="vt-input" placeholder="20000" />
+            <span asp-validation-for="IntervalKm" class="vt-field-error"></span>
+        </div>
+    </div>
+
+    <div class="vt-info">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16h.01" /></svg>
+        Example: 2 cylinders × 4 valves = 8 measurement rows in the inspection form.
+    </div>
+</section>
+
+<section class="vt-card">
+    <div>
+        <h2 class="vt-card-title">Clearance Specification</h2>
+        <p class="vt-card-subtitle">Fill the range from the service manual, in millimetres, cold engine.</p>
+    </div>
+
+    <div class="vt-spec-row">
+        <fieldset class="vt-spec vt-spec-fields">
+            <legend>Intake</legend>
+            <div class="vt-field">
+                <label asp-for="IntakeMinMm"></label>
+                <input asp-for="IntakeMinMm" class="vt-input" placeholder="0.11" />
+                <span asp-validation-for="IntakeMinMm" class="vt-field-error"></span>
+            </div>
+            <div class="vt-field">
+                <label asp-for="IntakeMaxMm"></label>
+                <input asp-for="IntakeMaxMm" class="vt-input" placeholder="0.20" />
+                <span asp-validation-for="IntakeMaxMm" class="vt-field-error"></span>
+            </div>
+        </fieldset>
+
+        <fieldset class="vt-spec vt-spec-fields">
+            <legend>Exhaust</legend>
+            <div class="vt-field">
+                <label asp-for="ExhaustMinMm"></label>
+                <input asp-for="ExhaustMinMm" class="vt-input" placeholder="0.22" />
+                <span asp-validation-for="ExhaustMinMm" class="vt-field-error"></span>
+            </div>
+            <div class="vt-field">
+                <label asp-for="ExhaustMaxMm"></label>
+                <input asp-for="ExhaustMaxMm" class="vt-input" placeholder="0.31" />
+                <span asp-validation-for="ExhaustMaxMm" class="vt-field-error"></span>
+            </div>
+        </fieldset>
+    </div>
+</section>

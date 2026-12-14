@@ -1,0 +1,28 @@
+@model WebApplication1.Models.Motorcycle
+
+@{
+    ViewData["Title"] = "Motorcycle Details";
+}
+
+<div>
+    <a asp-action="Index" class="vt-back">← Back to List</a>
+    <h1 class="vt-title">@Model.PlateNo</h1>
+    <p class="vt-subtitle">@Model.BikeModel?.Make @Model.BikeModel?.Name · @Model.Year</p>
+</div>
+
+<section class="vt-card mt-4">
+    <h2 class="vt-card-title">Motorcycle Info</h2>
+    <dl class="vt-grid">
+        <div class="vt-item"><dt>@Html.DisplayNameFor(model => model.PlateNo)</dt><dd>@Model.PlateNo</dd></div>
+        <div class="vt-item"><dt>@Html.DisplayNameFor(model => model.BikeModel)</dt><dd>@Model.BikeModel?.Make @Model.BikeModel?.Name</dd></div>
+        <div class="vt-item"><dt>@Html.DisplayNameFor(model => model.Year)</dt><dd>@Model.Year</dd></div>
+        <div class="vt-item"><dt>@Html.DisplayNameFor(model => model.NickName)</dt><dd>@(string.IsNullOrWhiteSpace(Model.NickName) ? "—" : Model.NickName)</dd></div>
+        <div class="vt-item"><dt>@Html.DisplayNameFor(model => model.CurrentOdometerKm)</dt><dd>@Model.CurrentOdometerKm.ToString("N0") km</dd></div>
+        <div class="vt-item"><dt>@Html.DisplayNameFor(model => model.OwnerId)</dt><dd>@(string.IsNullOrWhiteSpace(Model.OwnerId) ? "—" : Model.OwnerId)</dd></div>
+    </dl>
+</section>
+
+<div class="vt-actions mt-4">
+    <a asp-action="Index" class="vt-btn vt-btn-secondary">Back to List</a>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="vt-btn vt-btn-primary">Edit</a>
+</div>

@@ -1,0 +1,60 @@
+@model IEnumerable<WebApplication1.Models.BikeModel>
+
+@{
+    ViewData["Title"] = "Bike Models";
+}
+
+<div class="vt-head-row">
+    <div>
+        <h1 class="vt-title mt-0">Bike Models</h1>
+        <p class="vt-subtitle">Engine configuration decides how many valve rows appear in the inspection form.</p>
+    </div>
+    <a asp-action="Create" class="vt-btn vt-btn-primary">+ Add Bike Model</a>
+</div>
+
+<section class="vt-card mt-4">
+    @if (!Model.Any())
+    {
+        <p class="vt-subtitle mb-0">No bikes yet. Click “Add Bike Model” to create the first one.</p>
+    }
+    else
+    {
+        <div class="vt-table-wrap">
+            <table class="vt-table">
+                <thead>
+                    <tr>
+                        <th>Motor</th>
+                        <th>@Html.DisplayNameFor(model => model.CylinderCount)</th>
+                        <th>Valves</th>
+                        <th>@Html.DisplayNameFor(model => model.AdjustType)</th>
+                        <th>Intake (mm)</th>
+                        <th>Exhaust (mm)</th>
+                        <th>@Html.DisplayNameFor(model => model.IntervalKm)</th>
+                        <th><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="vt-row-name">@item.Make @item.Name</a>
+                            </td>
+                            <td>@item.CylinderCount</td>
+                            <td>@(item.CylinderCount * (item.IntakeValvesPerCylinder + item.ExhaustValvesPerCylinder))</td>
+                            <td>@item.AdjustType</td>
+                            <td>@item.IntakeMinMm – @item.IntakeMaxMm</td>
+                            <td>@item.ExhaustMinMm – @item.ExhaustMaxMm</td>
+                            <td>@item.IntervalKm.ToString("N0")</td>
+                            <td class="vt-row-actions">
+                                <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="vt-danger">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

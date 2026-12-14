@@ -1,0 +1,27 @@
+@model WebApplication1.Models.ShimStock
+
+@{
+    ViewData["Title"] = "Delete Shim";
+}
+
+<div>
+    <a asp-action="Index" class="vt-back">← Back to List</a>
+    <h1 class="vt-title">Delete Shim</h1>
+    <p class="vt-subtitle">Are you sure you want to delete this shim? This cannot be undone.</p>
+</div>
+
+<section class="vt-card vt-card-danger mt-4">
+    <h2 class="vt-card-title">@Model.ShimSizeMm.ToString("0.00") mm</h2>
+    <dl class="vt-grid">
+        <div class="vt-item"><dt>@Html.DisplayNameFor(model => model.Quantity)</dt><dd>@Model.Quantity</dd></div>
+        <div class="vt-item"><dt>@Html.DisplayNameFor(model => model.OwnerId)</dt><dd>@Model.OwnerId</dd></div>
+    </dl>
+</section>
+
+<form asp-action="Delete" class="mt-4">
+    <input type="hidden" asp-for="Id" />
+    <div class="vt-actions">
+        <a asp-action="Index" class="vt-btn vt-btn-secondary">Cancel</a>
+        <button type="submit" class="vt-btn vt-btn-danger">Delete Shim</button>
+    </div>
+</form>

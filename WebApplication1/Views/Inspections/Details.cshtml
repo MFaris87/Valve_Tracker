@@ -1,0 +1,84 @@
+@model WebApplication1.Models.Inspection
+
+@{
+    ViewData["Title"] = "Inspection Details";
+}
+
+<div>
+    <a asp-action="Index" class="vt-back">← Back to List</a>
+    <h1 class="vt-title">Inspection — @Model.Motorcycle?.PlateNo</h1>
+    <p class="vt-subtitle">@Model.InspectionDate.ToString("yyyy-MM-dd") · @Model.OdometerKm.ToString("N0") km</p>
+</div>
+
+<section class="vt-card mt-4">
+    <h2 class="vt-card-title">Inspection Info</h2>
+    <dl class="vt-grid">
+        <div class="vt-item">
+            <dt>@Html.DisplayNameFor(model => model.Motorcycle)</dt>
+            <dd>@Model.Motorcycle?.PlateNo</dd>
+        </div>
+        <div class="vt-item">
+            <dt>@Html.DisplayNameFor(model => model.InspectionDate)</dt>
+            <dd>@Model.InspectionDate.ToString("yyyy-MM-dd")</dd>
+        </div>
+        <div class="vt-item">
+            <dt>@Html.DisplayNameFor(model => model.OdometerKm)</dt>
+            <dd>@Model.OdometerKm.ToString("N0") km</dd>
+        </div>
+        <div class="vt-item">
+            <dt>@Html.DisplayNameFor(model => model.Adjusted)</dt>
+            <dd>
+                @if (Model.Adjusted == true) { <span class="vt-badge vt-badge-yes">Adjusted</span> }
+                else if (Model.Adjusted == false) { <span class="vt-badge vt-badge-no">In spec</span> }
+                else { <span class="vt-badge">Not set</span> }
+            </dd>
+        </div>
+    </dl>
+</section>
+
+<section class="vt-card mt-4">
+    <h2 class="vt-card-title">Service Details</h2>
+    <dl class="vt-grid">
+        <div class="vt-item">
+            <dt>@Html.DisplayNameFor(model => model.PerformedBy)</dt>
+            <dd>@(Model.PerformedBy ?? "—")</dd>
+        </div>
+        <div class="vt-item">
+            <dt>@Html.DisplayNameFor(model => model.WorkshopName)</dt>
+            <dd>@(string.IsNullOrWhiteSpace(Model.WorkshopName) ? "—" : Model.WorkshopName)</dd>
+        </div>
+        <div class="vt-item">
+            <dt>@Html.DisplayNameFor(model => model.Cost)</dt>
+            <dd>@(Model.Cost.HasValue ? Model.Cost.Value.ToString("N2") : "—")</dd>
+        </div>
+    </dl>
+    <div class="vt-item">
+        <dt>@Html.DisplayNameFor(model => model.Notes)</dt>
+        <dd class="vt-notes">@(string.IsNullOrWhiteSpace(Model.Notes) ? "—" : Model.Notes)</dd>
+    </div>
+</section>
+
+@if (!Model.Measurements.Any())
+{
+    <section class="vt-card mt-4">
+        <h2 class="vt-card-title">Valve Map</h2>
+        <p class="vt-subtitle mb-0">No valve measurements were recorded for this inspection.</p>
+    </section>
+}
+else
+{
+    <section class="vt-card mt-4">
+        <h2 class="vt-card-title">Valve Map</h2>
+        <partial name="_CylinderCards" model="Model.Measurements" />
+    </section>
+
+    <section class="vt-card mt-4">
+        <h2 class="vt-card-title">Measurement Details</h2>
+        <partial name="_MeasurementTable" model="Model.Measurements" />
+    </section>
+}
+
+<div class="vt-actions mt-4">
+    <a asp-action="Index" class="vt-btn vt-btn-secondary">Back to List</a>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="vt-btn vt-btn-primary">Edit</a>
+</div>

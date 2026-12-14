@@ -1,0 +1,24 @@
+@model WebApplication1.Models.BikeModel
+
+@{
+    ViewData["Title"] = "Add Bike Model";
+}
+
+<div>
+    <a asp-action="Index" class="vt-back">← Back to List</a>
+    <h1 class="vt-title">Add Bike Model</h1>
+    <p class="vt-subtitle">Engine configuration decides how many valve rows appear in the inspection form.</p>
+</div>
+
+<form asp-action="Create" class="vt-form mt-4">
+    <partial name="_Form" model="Model" />
+
+    <div class="vt-actions">
+        <a asp-action="Index" class="vt-btn vt-btn-secondary">Cancel</a>
+        <button type="submit" class="vt-btn vt-btn-primary">Save Bike Model</button>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

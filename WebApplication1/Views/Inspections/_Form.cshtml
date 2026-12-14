@@ -1,0 +1,78 @@
+@model WebApplication1.Models.Inspection
+
+@{
+    var performedBy = new List<SelectListItem>
+    {
+        new("Self", "Self"),
+        new("Dealer", "Dealer"),
+        new("Mechanic", "Mechanic")
+    };
+    var adjusted = new List<SelectListItem>
+    {
+        new("Not set", ""),
+        new("Yes, valves were adjusted", "true"),
+        new("No, within spec", "false")
+    };
+}
+
+<div asp-validation-summary="ModelOnly" class="vt-field-error"></div>
+
+<section class="vt-card">
+    <h2 class="vt-card-title">Inspection Info</h2>
+
+    <div class="vt-field-row">
+        <div class="vt-field vt-field-wide">
+            <label asp-for="MotorcycleId"></label>
+            <select asp-for="MotorcycleId" class="vt-input" asp-items="ViewBag.MotorcycleId"></select>
+            <span asp-validation-for="MotorcycleId" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="InspectionDate"></label>
+            <input asp-for="InspectionDate" class="vt-input" />
+            <span asp-validation-for="InspectionDate" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="OdometerKm"></label>
+            <input asp-for="OdometerKm" class="vt-input" placeholder="20000" />
+            <span asp-validation-for="OdometerKm" class="vt-field-error"></span>
+        </div>
+    </div>
+</section>
+
+<section class="vt-card">
+    <div>
+        <h2 class="vt-card-title">Service Details</h2>
+        <p class="vt-card-subtitle">Who did the check, where, and what it cost.</p>
+    </div>
+
+    <div class="vt-field-row">
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="PerformedBy"></label>
+            <select asp-for="PerformedBy" class="vt-input" asp-items="performedBy">
+                <option value="">Select…</option>
+            </select>
+            <span asp-validation-for="PerformedBy" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-wide">
+            <label asp-for="WorkshopName"></label>
+            <input asp-for="WorkshopName" class="vt-input" placeholder="e.g. Ah Seng Motor" />
+            <span asp-validation-for="WorkshopName" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-narrow">
+            <label asp-for="Cost"></label>
+            <input asp-for="Cost" class="vt-input" placeholder="0.00" />
+            <span asp-validation-for="Cost" class="vt-field-error"></span>
+        </div>
+        <div class="vt-field vt-field-wide">
+            <label asp-for="Adjusted"></label>
+            <select asp-for="Adjusted" class="vt-input" asp-items="adjusted"></select>
+            <span asp-validation-for="Adjusted" class="vt-field-error"></span>
+        </div>
+    </div>
+
+    <div class="vt-field">
+        <label asp-for="Notes"></label>
+        <textarea asp-for="Notes" class="vt-input vt-textarea" rows="4" placeholder="Optional notes"></textarea>
+        <span asp-validation-for="Notes" class="vt-field-error"></span>
+    </div>
+</section>
